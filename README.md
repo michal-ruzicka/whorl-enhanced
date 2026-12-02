@@ -30,7 +30,7 @@ or both will react to the trigger character.
 
 ## Requirements
 
-- Thunderbird 128 or later
+- Thunderbird 128 or later (tested with 153 ESR)
 - HTML compose mode (mentions don't work when composing in plain text)
 
 ## Installation

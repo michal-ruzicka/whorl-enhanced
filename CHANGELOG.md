@@ -6,6 +6,39 @@ fork starts from.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+First release of the Whorl Enhanced fork. It installs as a separate add-on
+(`whorl-enhanced@ruzicka.mich`) next to, or instead of, the upstream Whorl.
+
+### Added
+
+- Contacts from the CardBook add-on, which keeps them outside Thunderbird's
+  address books, are suggested too. A new option turns this source off.
+- Mentioned contacts can go to Cc as well as To. The default is a setting
+  (To, Cc or nowhere); the suggestion list has To, Cc and None buttons for the
+  message being written, and Shift+Enter, Shift+Tab or Shift+click picks a
+  contact for the other of To and Cc.
+- Every address of a contact is suggested, not only the first two.
+- The search ignores diacritics (`@ruz` finds Růžička), and every word of the
+  query has to match (`@jan nov`). Matches at the start of a word come first.
+
+### Fixed
+
+- A contact whose name contains a comma ("Novák, Jan") or other special
+  characters was added to the To field as several broken recipients. Names are
+  now quoted.
+- Addresses and names were missed in vCards with grouped properties
+  (`item1.EMAIL`, as Google contacts use), parameters on `FN`, folded lines or
+  escaped characters. A contact without `FN` takes its name from `N` or `ORG`.
+- A bare trigger character listed no address book contacts at all.
+- The release workflow could run shell code from a commit subject.
+
+### Changed
+
+- The XPI is built from everything under `src/` and is reproducible.
+- GitHub Actions are pinned by commit SHA.
+
 ## 1.0.11 (November 22, 2026)
 
 ### Fixed
