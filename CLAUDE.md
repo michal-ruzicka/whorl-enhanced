@@ -7,9 +7,18 @@ https://github.com/dend/whorl (forked at upstream commit 13bc984, 1.0.11).
 
 - Unit tests: `node --test "tests/*.test.js"` (Node 26; no npm dependencies).
 - Syntax check: `for f in src/*.js; do node --check "$f"; done`.
-- Build: `./scripts/package.sh` packs every file under `src/` into
-  `dist/whorl-enhanced-<version>.xpi`, reproducibly (fixed order, permissions
-  and timestamps from the last commit).
+- Build: `./pack-release` (Windows: `pack-release.cmd`) runs
+  `pack-release.py` (stdlib only) and writes `dist/whorl-enhanced.vX.Y.Z.xpi`
+  (or `...vX.Y.Z-devel.xpi` for manifest version `X.Y.Z-devel`, as tc-*
+  keep `-devel` in pluginst.inf; CHANGELOG.md must then have `## [Unreleased]`,
+  and a release `X.Y.Z` must have a dated heading - pack-release checks both).
+  The release date cannot live in the manifest: Gecko (TB 153) warns about
+  `version_name` and any custom key. CHANGELOG headings follow the
+  tc-* projects: `## [vX.Y.Z] – YYYY-MM-DD` (en dash, ISO date) plus link
+  references at the end. Byte-identical on every platform: entries STORED (no
+  deflate - zlib vs zlib-ng), times = CHANGELOG release date, explicit sorted
+  `FILES` list that must match `src/` exactly, LF checkout pinned by
+  `.gitattributes`. A new file in `src/` must be added to `FILES`.
 
 ## Layout and constraints
 

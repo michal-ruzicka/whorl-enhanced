@@ -36,7 +36,7 @@ jobs:
           echo "Version verified: $TAG_VERSION"
 
       - name: Build XPI package
-        run: ./scripts/package.sh
+        run: ./pack-release
 
       - name: Create Release
         env:
@@ -70,4 +70,4 @@ jobs:
           gh release create "$VERSION" \
             --title "Whorl Enhanced $VERSION" \
             --notes-file "$NOTES_FILE" \
-            "dist/whorl-enhanced-$VERSION.xpi"
+            "dist/whorl-enhanced.v$VERSION.xpi"

@@ -77,7 +77,8 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 ## Files
 
 - `src/` is the extension itself. `contacts.js` parses vCards and recipients and matches contacts against the query, `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
-- `scripts/` has `package.sh` and `package.ps1` to build the XPI, `release.sh` and `release.ps1` to tag a release, and `resize-icons.ps1` to make the 16 and 32 px icons from the 96 px one.
+- `pack-release` (Linux, macOS, WSL) and `pack-release.cmd` (Windows) build the XPI with `pack-release.py`.
+- `scripts/` has `release.sh` and `release.ps1` to tag a release, and `resize-icons.ps1` to make the 16 and 32 px icons from the 96 px one.
 - `tests/` has the unit tests.
 - `dist/` is where built XPI files go.
 
@@ -100,15 +101,13 @@ character, so a bare `@` lists recipients, address book and custom contacts.
 ## Building
 
 ```bash
-# Linux/macOS
-./scripts/package.sh
-
-# Windows
-.\scripts\package.ps1
+./pack-release          # Linux / WSL / macOS
+pack-release.cmd        # Windows
 ```
 
-The XPI goes in `dist/`. Every file under `src/` is packed, and the Bash script
-builds a reproducible archive: the same commit always gives the same XPI.
+The XPI goes in `dist/`, and its SHA-256 is printed. It needs nothing but
+Python 3, and the build is reproducible: the same commit gives the same bytes
+on every platform. See [Packaging](CONTRIBUTING.md#packaging) for how.
 
 ## Testing
 

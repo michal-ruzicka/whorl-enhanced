@@ -1,12 +1,13 @@
 # Changelog
 
-Notable changes to Whorl Enhanced, newest first. Versions up to 1.0.11 are
-releases of the upstream [Whorl](https://github.com/dend/whorl), which this
-fork starts from.
+All notable changes to this project will be documented in this file. Versions
+up to 1.0.11 are releases of the upstream [Whorl](https://github.com/dend/whorl),
+which this fork starts from.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [Unreleased]
 
 First release of the Whorl Enhanced fork. It installs as a separate add-on
 (`whorl-enhanced@ruzicka.mich`) next to, or instead of, the upstream Whorl.
@@ -36,16 +37,16 @@ First release of the Whorl Enhanced fork. It installs as a separate add-on
 
 ### Changed
 
-- The XPI is built from everything under `src/` and is reproducible.
+- The XPI is built reproducibly, with the same bytes on every platform.
 - GitHub Actions are pinned by commit SHA.
 
-## 1.0.11 (November 22, 2026)
+## [1.0.11] – 2026-11-22
 
 ### Fixed
 
 - Mentions are `mailto:` links again in HTML messages. In plain-text messages they still read as just `@Name`.
 
-## 1.0.10 (November 22, 2026)
+## 1.0.10 – 2026-11-22
 
 ### Fixed
 
@@ -62,13 +63,13 @@ First release of the Whorl Enhanced fork. It installs as a separate add-on
 - The autocomplete dropdown renders in a shadow root and is closed before a message is sent.
 - Mentions are plain `@Name` text instead of `mailto:` links. (Reverted in 1.0.11.)
 
-## 1.0.9 (November 22, 2026)
+## 1.0.9 – 2026-11-22
 
 ### Fixed
 
 - The autocomplete dropdown stayed in the message body after it closed. It's now removed when it closes, and copies left by older versions are removed from drafts, replies and forwards.
 
-## 1.0.8 (January 30, 2026)
+## 1.0.8 – 2026-01-30
 
 ### Fixed
 
@@ -80,7 +81,7 @@ First release of the Whorl Enhanced fork. It installs as a separate add-on
 - Script registration no longer retries or unregisters first.
 - Removed the `onInstalled` listener. Setup runs at the top level of the background script.
 
-## 1.0.7 (January 29, 2026)
+## 1.0.7 – 2026-01-29
 
 ### Fixed
 
@@ -96,3 +97,7 @@ First release of the Whorl Enhanced fork. It installs as a separate add-on
 
 - Script registration retries up to 3 times, 500 ms apart.
 - Existing scripts are unregistered before they're registered again.
+
+
+[Unreleased]: https://github.com/michal-ruzicka/whorl-enhanced/compare/1.0.11...HEAD
+[1.0.11]: https://github.com/dend/whorl/tree/1.0.11

@@ -38,7 +38,8 @@ You'll need:
 - **Thunderbird 128 or later** - The extension uses Manifest V3 features that require this version
 - **Git** - For cloning and version control
 - **A text editor** - Any editor works, but one with JavaScript support is helpful
-- **PowerShell (Windows) or Bash (macOS/Linux)** - For running the build scripts
+- **Python 3.8 or later** - For packaging the XPI (standard library only)
+- **Node.js 26** - For the unit tests (no npm packages)
 
 ### Getting the Code
 
@@ -51,19 +52,15 @@ cd whorl-enhanced
 
 ### Building the Extension
 
-Before you can install the extension in Thunderbird, you need to package it as an XPI file. The repository includes scripts to do this:
+Before you can install the extension in Thunderbird, you need to package it as an XPI file:
 
-**On Windows:**
-```powershell
-.\scripts\package.ps1
-```
-
-**On macOS/Linux:**
 ```bash
-./scripts/package.sh
+./pack-release          # Linux / WSL / macOS
+pack-release.cmd        # Windows (py launcher or python on PATH)
 ```
 
-This creates a `whorl-enhanced-<version>.xpi` file in the `dist/` directory.
+This creates `dist/whorl-enhanced.v<version>.xpi` and prints its SHA-256. See
+[Packaging](#packaging) for how it is built.
 
 ### Installing in Thunderbird
 
@@ -83,7 +80,7 @@ This method is quick but requires reloading after each Thunderbird restart:
 
 This persists across restarts but requires rebuilding the XPI after changes:
 
-1. Build the XPI using the package script
+1. Build the XPI with `pack-release`
 2. Open Add-ons and Themes from the Tools menu
 3. Click the gear icon and choose Install Add-on From File
 4. Select the XPI from `dist/`
@@ -96,6 +93,60 @@ When making changes:
 2. For **background.js** or **options** changes: Click "Reload" in the Debug Add-ons page
 3. For **compose script** changes: Open a new compose window (existing windows won't update)
 4. Check the Error Console for errors (Tools menu, then Developer Tools)
+
+## Packaging
+
+Both wrappers run `pack-release.py` (Python standard library only), which
+reads the version from `src/manifest.json`, the release date from the
+`## [vX.Y.Z] – YYYY-MM-DD` heading of that version in `CHANGELOG.md`, and
+writes `dist/whorl-enhanced.vX.Y.Z.xpi`: a ZIP archive with the files of
+`src/` at its root.
+
+The manifest version is the single source of truth for what is being built,
+the way `pluginst.inf` is in the tc-* projects:
+
+| `version` in `src/manifest.json` | `CHANGELOG.md` must have | `pack-release` builds |
+|---|---|---|
+| `X.Y.Z` (a release) | `## [vX.Y.Z] – YYYY-MM-DD`, and no `[Unreleased]` | `whorl-enhanced.vX.Y.Z.xpi`, its entries dated with that date |
+| `X.Y.Z-devel` (the next version, in progress) | `## [Unreleased]`, and no dated `vX.Y.Z` | `whorl-enhanced.vX.Y.Z-devel.xpi`, its entries dated 1980-01-01 |
+
+Anything else stops the build with a message saying what to change.
+Thunderbird loads an `X.Y.Z-devel` version with a warning about its format
+(only plain dotted numbers are expected) and shows it as `X.Y.Z-devel` in the
+add-on manager, which is the point: a development build installed somewhere
+says so. It counts as older than `X.Y.Z`, so the release installs over it as
+an upgrade. The release date stays in `CHANGELOG.md` because the manifest has
+no place for it: Gecko warns about any key it does not know, and a release
+must load without warnings (checked with Thunderbird 153 ESR, which knows
+neither `version_name` nor a custom key).
+
+The files to pack are listed in `FILES` in `pack-release.py`. The script
+refuses to build when a file in `src/` is missing from the list or a listed
+file is missing from `src/`: add a new file to `FILES` in the same commit.
+
+### Reproducible Builds
+
+Every packaging run from the same source commit must produce a byte-identical
+XPI, so anybody can verify that a published XPI was built from the published
+source without having to trust the machine that built it. All platforms run
+the same single implementation (`pack-release.py`), so cross-platform
+byte-identity holds by construction; no system `zip` tool is involved. The
+script normalizes every source of non-determinism:
+
+| Source | Normalization |
+|---|---|
+| File modification times | Every entry carries the release date from `CHANGELOG.md`, 00:00:00 (a development build: 1980-01-01, the earliest a ZIP entry can hold) |
+| Archive entry order | The explicit, sorted `FILES` list, no directory-walk order |
+| Entry attributes | "Made by" Unix, mode `0644`, no extra fields, no archive comment (Python would otherwise record the platform it runs on) |
+| Line endings | Taken as committed: `.gitattributes` checks text out with LF everywhere, and a CR in a text file stops the build instead of reaching the XPI |
+| Compression | None: every entry is stored (see below) |
+
+The XPI is deliberately not compressed: deflate streams are not stable across
+compressor builds (classic zlib and zlib-ng emit different, equally valid
+bytes for the same input), and for an add-on of about 80 KB the larger size
+is a fair price for a byte-identity guarantee that cannot drift with any
+toolchain. Thunderbird installs stored entries like any others (checked with
+Thunderbird 153 ESR).
 
 ## Making Changes
 
