@@ -20,6 +20,7 @@ or both will react to the trigger character.
 
 - Type `@` in the message body to get a list of matching contacts.
 - Contacts come from your address books, the message's current recipients, and a list of custom contacts you keep in the settings.
+- Every address of a contact is offered, not only the first two, and the search ignores case and diacritics: `@ruz` finds Růžička. Several words narrow the search down (`@jan nov`).
 - A blocklist keeps contacts out of the suggestions.
 - The trigger character can be changed from `@` to something else.
 - People you mention are added to the To field. If they're already in CC or BCC, they're moved to To.
@@ -100,8 +101,10 @@ builds a reproducible archive: the same commit always gives the same XPI.
 
 ## Testing
 
-The helpers in `src/contacts.js` have unit tests that run on Node.js 26 with no
-other dependencies:
+The unit tests cover the helpers in `src/contacts.js` and, against a minimal
+fake of the Thunderbird API (`tests/fake-browser.js`), the contact search and
+recipient handling in `src/background.js`. They run on Node.js 26 with no other
+dependencies:
 
 ```bash
 node --test "tests/*.test.js"
