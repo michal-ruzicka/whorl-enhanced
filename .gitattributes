@@ -1,0 +1,11 @@
+# Everything text is committed and checked out with LF: the XPI packs the
+# files of src/ as they are on disk, so a CRLF checkout (core.autocrlf on
+# Windows) would change its bytes. pack-release.py refuses a CR in a text
+# file rather than pack it.
+* text=auto eol=lf
+# The Windows batch script must keep CRLF to run under cmd.exe.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# Images are bytes, whatever text=auto's heuristic makes of them.
+*.png binary
+*.gif binary

@@ -1,38 +1,74 @@
 <div align="center">
 	<br>
 	<br>
-	<img src="src/icon-96.png" alt="Whorl" height="96">
+	<img src="src/icon-96.png" alt="Whorl Enhanced" height="96">
 	<br>
 	<br>
-	<h1>Whorl</h1>
+	<h1>Whorl Enhanced</h1>
 	<b>@-mention your contacts in Thunderbird.</b>
 	<br>
 	<br>
 </div>
 
+Whorl Enhanced is a fork of [Whorl](https://github.com/dend/whorl) by
+[Den Delimarsky](https://den.dev), maintained by Michal Růžička. It is
+installed under its own add-on ID (`whorl-enhanced@ruzicka.mich`), so it can
+sit next to the original in the same Thunderbird profile; disable one of them,
+or both will react to the trigger character.
+
 ## Features
 
 - Type `@` in the message body to get a list of matching contacts.
-- Contacts come from your address books, the message's current recipients, and a list of custom contacts you keep in the settings.
+- Contacts come from your address books, the message's current recipients, the [CardBook](https://addons.thunderbird.net/thunderbird/addon/cardbook/) add-on when it is installed, and a list of custom contacts you keep in the settings.
+- Every address of a contact is offered, not only the first two, and the search ignores case and diacritics: `@ruz` finds Růžička. Several words narrow the search down (`@jan nov`).
 - A blocklist keeps contacts out of the suggestions.
 - The trigger character can be changed from `@` to something else.
-- People you mention are added to the To field. If they're already in CC or BCC, they're moved to To.
+- People you mention are added to the To or the Cc field. The default is a setting, and the suggestion list switches between To and Cc for the message you are writing. Shift+Enter, Shift+Tab or Shift+click adds a contact to the other field once.
+- A contact mentioned into To who is already in Cc or Bcc is moved to To. One mentioned into Cc who is in Bcc is moved to Cc; one already in To stays there.
 - The dropdown and the settings page follow Thunderbird's light or dark theme.
-- Arrow keys move through the list, Enter or Tab picks a contact, and Escape closes it.
+- Arrow keys move through the list, Enter or Tab picks a contact, Shift+Enter or Shift+Tab picks it for the other recipient field, and Escape closes the list.
 
 ## Requirements
 
-- Thunderbird 128 or later
+- Thunderbird 128 or later (tested with 153 ESR)
 - HTML compose mode (mentions don't work when composing in plain text)
 
 ## Installation
 
 ### From a release
 
-1. Download the latest `.xpi` file from [Releases](https://github.com/dend/whorl/releases).
+1. Download `whorl-enhanced.vX.Y.Z.xpi` and its signature
+   `whorl-enhanced.vX.Y.Z.xpi.asc` from the GitHub Releases page, and
+   [verify](#verifying-releases) the signature.
 2. In Thunderbird, open Add-ons and Themes from the Tools menu.
 3. Click the gear icon and choose Install Add-on From File.
 4. Select the `.xpi` file.
+
+The add-on is not on addons.thunderbird.net. Thunderbird does not require
+add-ons to be signed by Mozilla, so it installs the XPI as it is, and keeps it
+across restarts. An XPI you [build](#building) yourself installs the same way.
+
+### Verifying Releases
+
+Each release XPI comes with a detached GPG signature. Before installing,
+check that the file has not been tampered with:
+
+```
+gpg --keyserver keys.openpgp.org --recv-keys 489C5EC80FD62BE89E59B4F719C13E8CE0F5DB61
+gpg --verify whorl-enhanced.vX.Y.Z.xpi.asc whorl-enhanced.vX.Y.Z.xpi
+```
+
+GPG should report `Good signature from "Michal Růžička <ruzicka.mich@gmail.com>"`.
+The full fingerprint of the signing key is `489C 5EC8 0FD6 2BE8 9E59  B4F7 19C1 3E8C E0F5 DB61`.
+
+#### Reproducible Builds
+
+The XPI is built reproducibly, so you need not trust the signature alone: run
+`./pack-release` on the tagged commit (Python 3 is all it needs) and compare
+the SHA-256 it prints with that of the released XPI, or with the hash printed
+by the GitHub Actions build of that commit. The same source gives the same
+bytes on Linux, macOS and Windows; [Reproducible
+Builds](CONTRIBUTING.md#reproducible-builds) explains how.
 
 ### From source
 
@@ -46,26 +82,29 @@
 1. Start a new message or a reply.
 2. In the body, type `@` and the start of a name or email address.
 3. Pick a contact with the arrow keys and Enter or Tab, or click it.
+4. The "Add to" buttons at the bottom of the list choose where mentioned contacts go in this message: To, Cc, or None. Hold Shift while picking to use the other of To and Cc just once.
 
-The mention links to the person's email address, and they're added to the To field if they aren't a recipient yet. If the message goes out as plain text, the mention is just `@Name`.
+The mention links to the person's email address, and they're added to the chosen field if they aren't a recipient there yet. If the message goes out as plain text, the mention is just `@Name`.
 
 Backspace right after a mention removes the last word of the name first ("@John Smith" becomes "@John"), then the whole mention.
 
 ## Settings
 
-To open the settings, find Whorl in Add-ons and Themes and click Options, or right-click it and choose Options.
+To open the settings, find Whorl Enhanced in Add-ons and Themes and click Options, or right-click it and choose Options.
 
 - Trigger character (default `@`)
 - Maximum number of contacts in the list (default 10)
-- Whether mentioned contacts are added to the To field
-- Which sources to search: address books, current recipients, custom contacts
+- Where mentioned contacts are added by default: To, Cc, or nowhere
+- Which sources to search: address books, current recipients, CardBook, custom contacts
 - Custom contacts (name and email)
 - Blocklist entries, matched against names and email addresses
 
 ## Files
 
-- `src/` is the extension itself. `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
-- `scripts/` has `package.sh` and `package.ps1` to build the XPI, `release.sh` and `release.ps1` to tag a release, and `resize-icons.ps1` to make the 16 and 32 px icons from the 96 px one.
+- `src/` is the extension itself. `contacts.js` parses vCards and recipients and matches contacts against the query, `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
+- `pack-release` (Linux, macOS, WSL) and `pack-release.cmd` (Windows) build the XPI with `pack-release.py`.
+- `scripts/` has `resize-icons.ps1`, which makes the 16 and 32 px icons from the 96 px one.
+- `tests/` has the unit tests.
 - `dist/` is where built XPI files go.
 
 ## Permissions
@@ -75,40 +114,55 @@ To open the settings, find Whorl in Add-ons and Themes and click Options, or rig
 - `scripting`: add the autocomplete to compose windows
 - `storage`: save your settings
 
+## CardBook
+
+CardBook keeps its contacts in its own storage, which Thunderbird's address book
+API does not see. Whorl Enhanced asks CardBook directly instead, through the
+search CardBook offers other add-ons (`simpleMailRedirection.contacts`). This
+needs no extra permission and does nothing when CardBook is not installed.
+CardBook is only asked once something has been typed after the trigger
+character, so a bare `@` lists recipients, address book and custom contacts.
+
 ## Building
 
 ```bash
-# Linux/macOS
-./scripts/package.sh
-
-# Windows
-.\scripts\package.ps1
+./pack-release          # Linux / WSL / macOS
+pack-release.cmd        # Windows
 ```
 
-The XPI goes in `dist/`.
+The XPI goes in `dist/`, and its SHA-256 is printed. It needs nothing but
+Python 3, and the build is reproducible: the same commit gives the same bytes
+on every platform. See [Packaging](CONTRIBUTING.md#packaging) for how.
+
+## Testing
+
+The unit tests cover the helpers in `src/contacts.js` and, against a minimal
+fake of the Thunderbird API (`tests/fake-browser.js`), the contact search and
+recipient handling in `src/background.js`. They run on Node.js 26 with no other
+dependencies:
+
+```bash
+node --test "tests/*.test.js"
+```
 
 ## Releasing
 
-GitHub Actions builds and publishes a release when a version tag is pushed. The release script does the tagging:
+CI builds the XPI on Linux and Windows on every push and checks that the two
+are identical, but it publishes nothing. Releases are built locally, checked
+against the CI build, signed with GPG and uploaded by hand: see [Release
+Process](CONTRIBUTING.md#release-process).
 
-```bash
-# Linux/macOS
-./scripts/release.sh 1.0.0
+## Authors
 
-# Windows
-.\scripts\release.ps1 1.0.0
-```
-
-It checks the version format, sets the version in `src/manifest.json`, commits that change, and creates and pushes the tag.
+- Michal Růžička <ruzicka.mich@gmail.com>: Whorl Enhanced
+- [Den Delimarsky](https://den.dev): the original [Whorl](https://github.com/dend/whorl),
+  forked at commit `13bc984` (release 1.0.11)
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE). The upstream project is published under the MIT
+license as well.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
-
----
-
-Created by [Den](https://den.dev)

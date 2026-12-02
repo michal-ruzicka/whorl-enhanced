@@ -1,16 +1,53 @@
 # Changelog
 
-Notable changes to Whorl, newest first.
+All notable changes to this project will be documented in this file. Versions
+up to 1.0.11 are releases of the upstream [Whorl](https://github.com/dend/whorl),
+which this fork starts from.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 1.0.11 (November 22, 2026)
+## [v1.1.0] – 2026-12-02
+
+First release of the Whorl Enhanced fork. It installs as a separate add-on
+(`whorl-enhanced@ruzicka.mich`) next to, or instead of, the upstream Whorl.
+
+### Added
+
+- Contacts from the CardBook add-on, which keeps them outside Thunderbird's
+  address books, are suggested too. A new option turns this source off.
+- Mentioned contacts can go to Cc as well as To. The default is a setting
+  (To, Cc or nowhere); the suggestion list has To, Cc and None buttons for the
+  message being written, and Shift+Enter, Shift+Tab or Shift+click picks a
+  contact for the other of To and Cc.
+- Every address of a contact is suggested, not only the first two.
+- The search ignores diacritics (`@ruz` finds Růžička), and every word of the
+  query has to match (`@jan nov`). Matches at the start of a word come first.
+
+### Fixed
+
+- A contact whose name contains a comma ("Novák, Jan") or other special
+  characters was added to the To field as several broken recipients. Names are
+  now quoted.
+- Addresses and names were missed in vCards with grouped properties
+  (`item1.EMAIL`, as Google contacts use), parameters on `FN`, folded lines or
+  escaped characters. A contact without `FN` takes its name from `N` or `ORG`.
+- A bare trigger character listed no address book contacts at all.
+
+### Changed
+
+- Releases are GPG-signed XPIs named `whorl-enhanced.vX.Y.Z.xpi`, uploaded to
+  GitHub Releases by hand. The XPI is reproducible: `pack-release` builds the
+  same bytes from the same source on Linux, macOS and Windows, and CI checks
+  that on every push. CI no longer publishes releases.
+
+## [1.0.11] – 2026-11-22
 
 ### Fixed
 
 - Mentions are `mailto:` links again in HTML messages. In plain-text messages they still read as just `@Name`.
 
-## 1.0.10 (November 22, 2026)
+## 1.0.10 – 2026-11-22
 
 ### Fixed
 
@@ -27,13 +64,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The autocomplete dropdown renders in a shadow root and is closed before a message is sent.
 - Mentions are plain `@Name` text instead of `mailto:` links. (Reverted in 1.0.11.)
 
-## 1.0.9 (November 22, 2026)
+## 1.0.9 – 2026-11-22
 
 ### Fixed
 
 - The autocomplete dropdown stayed in the message body after it closed. It's now removed when it closes, and copies left by older versions are removed from drafts, replies and forwards.
 
-## 1.0.8 (January 30, 2026)
+## 1.0.8 – 2026-01-30
 
 ### Fixed
 
@@ -45,7 +82,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Script registration no longer retries or unregisters first.
 - Removed the `onInstalled` listener. Setup runs at the top level of the background script.
 
-## 1.0.7 (January 29, 2026)
+## 1.0.7 – 2026-01-29
 
 ### Fixed
 
@@ -61,3 +98,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Script registration retries up to 3 times, 500 ms apart.
 - Existing scripts are unregistered before they're registered again.
+
+
+[v1.1.0]: https://github.com/michal-ruzicka/whorl-enhanced/compare/1.0.11...v1.1.0
+[1.0.11]: https://github.com/dend/whorl/tree/1.0.11
