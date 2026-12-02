@@ -7,7 +7,7 @@ which this fork starts from.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [v1.1.0] – 2026-12-02
 
 First release of the Whorl Enhanced fork. It installs as a separate add-on
 (`whorl-enhanced@ruzicka.mich`) next to, or instead of, the upstream Whorl.
@@ -100,5 +100,5 @@ First release of the Whorl Enhanced fork. It installs as a separate add-on
 - Existing scripts are unregistered before they're registered again.
 
 
-[Unreleased]: https://github.com/michal-ruzicka/whorl-enhanced/compare/1.0.11...HEAD
+[v1.1.0]: https://github.com/michal-ruzicka/whorl-enhanced/compare/1.0.11...v1.1.0
 [1.0.11]: https://github.com/dend/whorl/tree/1.0.11
