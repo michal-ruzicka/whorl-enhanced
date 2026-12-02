@@ -1,10 +1,13 @@
-# Contributing to Whorl
+# Contributing to Whorl Enhanced
 
-Thank you for your interest in contributing to Whorl! This guide will help you get started with development and explain how to submit your contributions.
+Whorl Enhanced is a fork of [Whorl](https://github.com/dend/whorl). Fixes that
+are not specific to the fork are worth offering upstream as well.
+
+Thank you for your interest in contributing! This guide will help you get started with development and explain how to submit your contributions.
 
 ## Understanding the Project
 
-Whorl is a Thunderbird extension built using the WebExtension API (Manifest V3). Before diving into the code, it helps to understand how Thunderbird extensions work.
+Whorl Enhanced is a Thunderbird extension built using the WebExtension API (Manifest V3). Before diving into the code, it helps to understand how Thunderbird extensions work.
 
 ### Recommended Reading
 
@@ -17,7 +20,7 @@ If you're new to Thunderbird extension development, these resources will help yo
 
 ### Project Architecture
 
-All source code lives in the `src/` directory. Whorl consists of three main parts:
+All source code lives in the `src/` directory. The extension consists of three main parts:
 
 1. **Background Script** (`src/background.js`) - Runs persistently and handles contact lookups, settings management, and recipient manipulation via the Thunderbird APIs.
 
@@ -42,8 +45,8 @@ You'll need:
 Start by forking the repository on GitHub, then clone your fork locally:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/whorl.git
-cd whorl
+git clone <url-of-your-fork> whorl-enhanced
+cd whorl-enhanced
 ```
 
 ### Building the Extension
@@ -60,7 +63,7 @@ Before you can install the extension in Thunderbird, you need to package it as a
 ./scripts/package.sh
 ```
 
-This creates a `whorl.xpi` file in the `dist/` directory.
+This creates a `whorl-enhanced-<version>.xpi` file in the `dist/` directory.
 
 ### Installing in Thunderbird
 
@@ -180,4 +183,4 @@ I'm committed to providing a welcoming environment for all contributors. Please:
 - Focus on technical merits when reviewing contributions
 - Assume good intentions
 
-Thank you for contributing to Whorl!
+Thank you for contributing!

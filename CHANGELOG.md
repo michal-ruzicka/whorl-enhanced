@@ -1,6 +1,8 @@
 # Changelog
 
-Notable changes to Whorl, newest first.
+Notable changes to Whorl Enhanced, newest first. Versions up to 1.0.11 are
+releases of the upstream [Whorl](https://github.com/dend/whorl), which this
+fork starts from.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 

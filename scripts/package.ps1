@@ -1,5 +1,5 @@
 #
-# Package Whorl extension as XPI
+# Package Whorl Enhanced extension as XPI
 # Usage: .\scripts\package.ps1
 #
 
@@ -13,7 +13,7 @@ $SrcDir = Join-Path $ProjectRoot "src"
 # Read version from manifest.json
 $Manifest = Get-Content "$SrcDir\manifest.json" | ConvertFrom-Json
 $Version = $Manifest.version
-$XpiName = "whorl-$Version.xpi"
+$XpiName = "whorl-enhanced-$Version.xpi"
 
 # Create dist directory
 $DistDir = Join-Path $ProjectRoot "dist"
@@ -28,7 +28,7 @@ if (Test-Path $XpiPath) {
 }
 
 # Create temporary directory for packaging
-$TempDir = Join-Path $env:TEMP "whorl-pkg"
+$TempDir = Join-Path $env:TEMP "whorl-enhanced-pkg"
 if (Test-Path $TempDir) {
     Remove-Item -Recurse -Force $TempDir
 }

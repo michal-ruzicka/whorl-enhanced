@@ -1,4 +1,4 @@
-name: Release Whorl
+name: Release Whorl Enhanced
 
 on:
   push:
@@ -60,14 +60,14 @@ jobs:
       - name: Build XPI package
         run: |
           ./scripts/package.sh
-          echo "XPI_NAME=whorl-${{ steps.version.outputs.VERSION }}.xpi" >> $GITHUB_ENV
+          echo "XPI_NAME=whorl-enhanced-${{ steps.version.outputs.VERSION }}.xpi" >> $GITHUB_ENV
 
       - name: Create Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ steps.version.outputs.VERSION }}" \
-            --title "Whorl ${{ steps.version.outputs.VERSION }}" \
+            --title "Whorl Enhanced ${{ steps.version.outputs.VERSION }}" \
             --notes "See the [changelog](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for what changed.
 
           ### Installation

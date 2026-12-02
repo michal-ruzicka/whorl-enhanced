@@ -1,14 +1,20 @@
 <div align="center">
 	<br>
 	<br>
-	<img src="src/icon-96.png" alt="Whorl" height="96">
+	<img src="src/icon-96.png" alt="Whorl Enhanced" height="96">
 	<br>
 	<br>
-	<h1>Whorl</h1>
+	<h1>Whorl Enhanced</h1>
 	<b>@-mention your contacts in Thunderbird.</b>
 	<br>
 	<br>
 </div>
+
+Whorl Enhanced is a fork of [Whorl](https://github.com/dend/whorl) by
+[Den Delimarsky](https://den.dev), maintained by Michal Růžička. It is
+installed under its own add-on ID (`whorl-enhanced@ruzicka.mich`), so it can
+sit next to the original in the same Thunderbird profile; disable one of them,
+or both will react to the trigger character.
 
 ## Features
 
@@ -27,9 +33,12 @@
 
 ## Installation
 
-### From a release
+### From a built XPI
 
-1. Download the latest `.xpi` file from [Releases](https://github.com/dend/whorl/releases).
+Thunderbird does not require add-ons to be signed, so a locally built XPI can be
+installed directly.
+
+1. Build the `.xpi` file (see [Building](#building)).
 2. In Thunderbird, open Add-ons and Themes from the Tools menu.
 3. Click the gear icon and choose Install Add-on From File.
 4. Select the `.xpi` file.
@@ -53,7 +62,7 @@ Backspace right after a mention removes the last word of the name first ("@John 
 
 ## Settings
 
-To open the settings, find Whorl in Add-ons and Themes and click Options, or right-click it and choose Options.
+To open the settings, find Whorl Enhanced in Add-ons and Themes and click Options, or right-click it and choose Options.
 
 - Trigger character (default `@`)
 - Maximum number of contacts in the list (default 10)
@@ -101,14 +110,17 @@ GitHub Actions builds and publishes a release when a version tag is pushed. The 
 
 It checks the version format, sets the version in `src/manifest.json`, commits that change, and creates and pushes the tag.
 
+## Authors
+
+- Michal Růžička <ruzicka.mich@gmail.com>: Whorl Enhanced
+- [Den Delimarsky](https://den.dev): the original [Whorl](https://github.com/dend/whorl),
+  forked at commit `13bc984` (release 1.0.11)
+
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE). The upstream project is published under the MIT
+license as well.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
-
----
-
-Created by [Den](https://den.dev)

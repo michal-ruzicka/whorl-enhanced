@@ -1,5 +1,5 @@
 #
-# Release script for Whorl
+# Release script for Whorl Enhanced
 # Usage: .\scripts\release.ps1 1.0.0
 #
 

@@ -1,5 +1,5 @@
 /**
- * Whorl - Options Page
+ * Whorl Enhanced - Options Page
  * Handles loading and saving extension settings
  */
 

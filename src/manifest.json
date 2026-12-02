@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Whorl",
+  "name": "Whorl Enhanced",
   "version": "1.0.11",
-  "description": "@mention contacts in your emails with autocomplete",
-  "author": "Den",
+  "description": "@mention contacts in your emails with autocomplete. A fork of Whorl by Den Delimarsky.",
+  "author": "Michal Růžička",
   "browser_specific_settings": {
     "gecko": {
-      "id": "at-mention@thunderbird-extension",
+      "id": "whorl-enhanced@ruzicka.mich",
       "strict_min_version": "128.0"
     }
   },

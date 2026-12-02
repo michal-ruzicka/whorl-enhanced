@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Package Whorl extension as XPI
+# Package Whorl Enhanced extension as XPI
 # Usage: ./scripts/package.sh
 #
 
@@ -13,7 +13,7 @@ SRC_DIR="$PROJECT_ROOT/src"
 
 # Read version from manifest.json
 VERSION=$(grep -o '"version":\s*"[^"]*"' "$SRC_DIR/manifest.json" | cut -d'"' -f4)
-XPI_NAME="whorl-${VERSION}.xpi"
+XPI_NAME="whorl-enhanced-${VERSION}.xpi"
 
 # Create dist directory
 DIST_DIR="$PROJECT_ROOT/dist"
