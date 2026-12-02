@@ -33,12 +33,13 @@ First release of the Whorl Enhanced fork. It installs as a separate add-on
   (`item1.EMAIL`, as Google contacts use), parameters on `FN`, folded lines or
   escaped characters. A contact without `FN` takes its name from `N` or `ORG`.
 - A bare trigger character listed no address book contacts at all.
-- The release workflow could run shell code from a commit subject.
 
 ### Changed
 
-- The XPI is built reproducibly, with the same bytes on every platform.
-- GitHub Actions are pinned by commit SHA.
+- Releases are GPG-signed XPIs named `whorl-enhanced.vX.Y.Z.xpi`, uploaded to
+  GitHub Releases by hand. The XPI is reproducible: `pack-release` builds the
+  same bytes from the same source on Linux, macOS and Windows, and CI checks
+  that on every push. CI no longer publishes releases.
 
 ## [1.0.11] – 2026-11-22
 

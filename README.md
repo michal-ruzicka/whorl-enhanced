@@ -35,15 +35,40 @@ or both will react to the trigger character.
 
 ## Installation
 
-### From a built XPI
+### From a release
 
-Thunderbird does not require add-ons to be signed, so a locally built XPI can be
-installed directly.
-
-1. Build the `.xpi` file (see [Building](#building)).
+1. Download `whorl-enhanced.vX.Y.Z.xpi` and its signature
+   `whorl-enhanced.vX.Y.Z.xpi.asc` from the GitHub Releases page, and
+   [verify](#verifying-releases) the signature.
 2. In Thunderbird, open Add-ons and Themes from the Tools menu.
 3. Click the gear icon and choose Install Add-on From File.
 4. Select the `.xpi` file.
+
+The add-on is not on addons.thunderbird.net. Thunderbird does not require
+add-ons to be signed by Mozilla, so it installs the XPI as it is, and keeps it
+across restarts. An XPI you [build](#building) yourself installs the same way.
+
+### Verifying Releases
+
+Each release XPI comes with a detached GPG signature. Before installing,
+check that the file has not been tampered with:
+
+```
+gpg --keyserver keys.openpgp.org --recv-keys 489C5EC80FD62BE89E59B4F719C13E8CE0F5DB61
+gpg --verify whorl-enhanced.vX.Y.Z.xpi.asc whorl-enhanced.vX.Y.Z.xpi
+```
+
+GPG should report `Good signature from "Michal Růžička <ruzicka.mich@gmail.com>"`.
+The full fingerprint of the signing key is `489C 5EC8 0FD6 2BE8 9E59  B4F7 19C1 3E8C E0F5 DB61`.
+
+#### Reproducible Builds
+
+The XPI is built reproducibly, so you need not trust the signature alone: run
+`./pack-release` on the tagged commit (Python 3 is all it needs) and compare
+the SHA-256 it prints with that of the released XPI, or with the hash printed
+by the GitHub Actions build of that commit. The same source gives the same
+bytes on Linux, macOS and Windows; [Reproducible
+Builds](CONTRIBUTING.md#reproducible-builds) explains how.
 
 ### From source
 
@@ -78,7 +103,7 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 
 - `src/` is the extension itself. `contacts.js` parses vCards and recipients and matches contacts against the query, `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
 - `pack-release` (Linux, macOS, WSL) and `pack-release.cmd` (Windows) build the XPI with `pack-release.py`.
-- `scripts/` has `release.sh` and `release.ps1` to tag a release, and `resize-icons.ps1` to make the 16 and 32 px icons from the 96 px one.
+- `scripts/` has `resize-icons.ps1`, which makes the 16 and 32 px icons from the 96 px one.
 - `tests/` has the unit tests.
 - `dist/` is where built XPI files go.
 
@@ -122,17 +147,10 @@ node --test "tests/*.test.js"
 
 ## Releasing
 
-GitHub Actions builds and publishes a release when a version tag is pushed. The release script does the tagging:
-
-```bash
-# Linux/macOS
-./scripts/release.sh 1.0.0
-
-# Windows
-.\scripts\release.ps1 1.0.0
-```
-
-It checks the version format, sets the version in `src/manifest.json`, commits that change, and creates and pushes the tag.
+CI builds the XPI on Linux and Windows on every push and checks that the two
+are identical, but it publishes nothing. Releases are built locally, checked
+against the CI build, signed with GPG and uploaded by hand: see [Release
+Process](CONTRIBUTING.md#release-process).
 
 ## Authors
 

@@ -148,6 +148,126 @@ is a fair price for a byte-identity guarantee that cannot drift with any
 toolchain. Thunderbird installs stored entries like any others (checked with
 Thunderbird 153 ESR).
 
+## CI
+
+The GitHub Actions workflow (`.github/workflows/build.yml`) runs on every push
+and pull request, in four jobs:
+
+| Job | What it is for |
+|---|---|
+| `test` | The syntax check and the unit tests |
+| `pack-linux` | The XPI, built with `./pack-release` |
+| `pack-windows` | The same XPI, built with `pack-release.cmd` on a Windows checkout |
+| `reproducibility-check` | The two XPIs' hashes, which must be identical |
+
+Each pack job uploads its XPI and its hash as an artifact, and prints the hash
+in its log. The XPI from CI is the same file a release carries, byte for byte,
+but it is **not signed**: use it to test a change, not as a release.
+
+Releases are **not** published from CI. The workflow has read-only
+permissions, and releases are signed locally and uploaded by hand (see
+*Release Process* below).
+
+All actions in the workflow are pinned to a full commit SHA, with the version
+in a comment; bump them in a commit of their own.
+
+## Signing Policy
+
+All commits merged into `main` must be signed, and so must tags `v*`. Enforce
+this with branch and tag protection rules in the repository settings, which
+then reject unsigned commits and tags on push.
+
+Two distinct signing mechanisms are in use:
+
+| What | Method | Key type |
+|------|--------|----------|
+| Git commits and annotated tags | SSH key signing | Your SSH key |
+| Release XPI files | GPG detached signature | Separate GPG key |
+
+### Setting up SSH commit signing
+
+You can reuse the same SSH key you already use to authenticate to GitHub.
+
+**1. Register the key as a signing key on GitHub.**
+
+Go to **Settings → SSH and GPG keys → New signing key** and paste your
+public key. This is a separate entry from the authentication key, but
+both entries can use the same key material.
+
+**2. Configure Git for this repository.**
+
+```
+git config gpg.format ssh
+git config user.signingkey "~/.ssh/id_ed25519.pub"
+git config commit.gpgsign true
+```
+
+Replace `id_ed25519.pub` with your actual public key filename if
+different. Omitting `--global` scopes these settings to this repository
+only.
+
+**3. Verify.**
+
+```
+git commit --allow-empty -m "test signing"
+git log -1 --show-signature
+```
+
+Git should report `Good "git" signature` with your key fingerprint.
+
+The same `gpg.format = ssh` setting is picked up by `git tag -s`, so
+the release tagging step in *Release Process* below also uses your SSH
+key automatically — no separate GPG key is needed for tags.
+
+### GPG signing of release XPIs
+
+The XPI is signed with a GPG key (not the SSH key) to produce a detached
+`.asc` signature that users can verify without having to trust GitHub's
+infrastructure. The signing key fingerprint is
+`489C 5EC8 0FD6 2BE8 9E59  B4F7 19C1 3E8C E0F5 DB61` (available on
+<https://keys.openpgp.org/>).
+
+This is not Mozilla's add-on signing: Thunderbird does not require that and
+installs the XPI either way. The GPG signature is for the person deciding
+whether to install it.
+
+## Release Process
+
+Releases are built and signed locally; no private key ever leaves the
+maintainer's machine.
+
+1. On a feature branch, drop the `-devel` suffix from `version` in
+   `src/manifest.json`, turn the `## [Unreleased]` section of `CHANGELOG.md`
+   into `## [vX.Y.Z] – YYYY-MM-DD` with the release date (and update the link
+   references at its end), and commit that as "Release X.Y.Z". The date is
+   part of the XPI's bytes, so set it to the day you will actually build the
+   release, or leave it be once set. Versions follow
+   [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+2. Open a PR, get it reviewed (CI must be green, including the
+   reproducibility check), and merge into `main`.
+3. On `main`, tag and push:
+   ```
+   git fetch && git checkout main && git pull
+   git tag -s vX.Y.Z -m "Release X.Y.Z"
+   git push origin vX.Y.Z
+   ```
+4. Run `./pack-release` locally. It writes `dist/whorl-enhanced.vX.Y.Z.xpi`
+   and prints its SHA-256. Compare that hash with the one CI printed in the
+   *Record the XPI hash* step of the build of the tagged commit: they must
+   be the same. If they are not, do not release; see what differs first.
+5. GPG-sign the XPI:
+   ```
+   gpg --detach-sign --armor dist/whorl-enhanced.vX.Y.Z.xpi
+   ```
+   This creates `dist/whorl-enhanced.vX.Y.Z.xpi.asc`.
+6. On the GitHub repository page, go to **Releases → Draft a new release**,
+   select the `vX.Y.Z` tag, paste the CHANGELOG entry as the description, and
+   attach both files (`.xpi` and `.xpi.asc`).
+7. Start the next version: set `version` in `src/manifest.json` to
+   `X.Y.Z-devel` of it and add an `## [Unreleased]` section to
+   `CHANGELOG.md`, so that builds made from then on are named `-devel` and
+   cannot pass for the release.
+
 ## Making Changes
 
 ### Testing Your Changes

@@ -43,4 +43,8 @@ https://github.com/dend/whorl (forked at upstream commit 13bc984, 1.0.11).
 - The add-on ID `whorl-enhanced@ruzicka.mich` must never change: Thunderbird
   keys the installed add-on and its stored settings by it.
 - Thunderbird does not require signed add-ons; the XPI is installed with
-  "Install Add-on From File".
+  "Install Add-on From File". Releases are GPG-signed locally (detached
+  `.asc`, the maintainer's key) and uploaded by hand; CI (`build.yml`) only
+  tests, packs on Linux and Windows and compares the hashes - it must stay
+  read-only and never publish. Release steps: CONTRIBUTING.md, "Release
+  Process".
