@@ -73,8 +73,9 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 
 ## Files
 
-- `src/` is the extension itself. `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
+- `src/` is the extension itself. `contacts.js` parses vCards and recipients and matches contacts against the query, `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
 - `scripts/` has `package.sh` and `package.ps1` to build the XPI, `release.sh` and `release.ps1` to tag a release, and `resize-icons.ps1` to make the 16 and 32 px icons from the 96 px one.
+- `tests/` has the unit tests.
 - `dist/` is where built XPI files go.
 
 ## Permissions
@@ -94,7 +95,17 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 .\scripts\package.ps1
 ```
 
-The XPI goes in `dist/`.
+The XPI goes in `dist/`. Every file under `src/` is packed, and the Bash script
+builds a reproducible archive: the same commit always gives the same XPI.
+
+## Testing
+
+The helpers in `src/contacts.js` have unit tests that run on Node.js 26 with no
+other dependencies:
+
+```bash
+node --test "tests/*.test.js"
+```
 
 ## Releasing
 

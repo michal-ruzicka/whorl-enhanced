@@ -34,18 +34,8 @@ if (Test-Path $TempDir) {
 }
 New-Item -ItemType Directory -Path $TempDir | Out-Null
 
-# Copy extension files from src/
-Copy-Item "$SrcDir\manifest.json" $TempDir
-Copy-Item "$SrcDir\background.js" $TempDir
-Copy-Item "$SrcDir\compose-script.js" $TempDir
-Copy-Item "$SrcDir\compose-styles.css" $TempDir
-Copy-Item "$SrcDir\options.html" $TempDir
-Copy-Item "$SrcDir\options.css" $TempDir
-Copy-Item "$SrcDir\options.js" $TempDir
-Copy-Item "$SrcDir\icon-16.png" $TempDir
-Copy-Item "$SrcDir\icon-32.png" $TempDir
-Copy-Item "$SrcDir\icon-48.png" $TempDir
-Copy-Item "$SrcDir\icon-96.png" $TempDir
+# Copy all extension files from src/
+Copy-Item -Path "$SrcDir\*" -Destination $TempDir -Recurse
 
 # Create XPI (zip archive)
 $ZipPath = "$XpiPath.zip"
