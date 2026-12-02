@@ -26,6 +26,11 @@ https://github.com/dend/whorl (forked at upstream commit 13bc984, 1.0.11).
   search covers only the first two addresses and is diacritics-sensitive.
   `contacts.query()` without a `searchString` returns nothing (checked in
   Thunderbird 153). Remote (LDAP) books can only be searched, never listed.
+- CardBook contacts are not in Thunderbird's address books. They come from
+  `runtime.sendMessage("cardbook@vigneau.philippe", {query:
+  "simpleMailRedirection.contacts", search})`, an undocumented API that
+  CardBook keeps for another add-on (see `background.js` in CardBook's XPI,
+  `externalListener`). Its card shape is foreign data: validate every field.
 - The add-on ID `whorl-enhanced@ruzicka.mich` must never change: Thunderbird
   keys the installed add-on and its stored settings by it.
 - Thunderbird does not require signed add-ons; the XPI is installed with
