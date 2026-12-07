@@ -476,15 +476,16 @@
   }
 
   /**
-   * Arrow keys among the actions, two per row; up from the top row goes back
-   * to the contacts
+   * Arrow keys among the actions, two per row. They stop at the edges: only
+   * Tab and Shift+Tab go back to the contacts, so holding an arrow key
+   * cannot leave the actions by accident.
    */
   function moveAmongActions(key) {
     const i = actionIndex;
     if (key === "ArrowLeft" && i % 2 === 1) setActionIndex(i - 1);
     if (key === "ArrowRight" && i % 2 === 0) setActionIndex(i + 1);
     if (key === "ArrowDown" && i < 2) setActionIndex(i + 2);
-    if (key === "ArrowUp") setActionIndex(i >= 2 ? i - 2 : -1);
+    if (key === "ArrowUp" && i >= 2) setActionIndex(i - 2);
   }
 
   /**
