@@ -69,8 +69,16 @@
       background: #e8f0fe;
     }
 
-    .at-mention-action.focused {
+    .at-mention-action.focused,
+    .at-mention-action.armed {
       background: #e8f0fe;
+    }
+
+    .at-mention-action.armed {
+      border-color: #1a73e8;
+    }
+
+    .at-mention-action.focused {
       outline: 2px solid #1a73e8;
       outline-offset: -1px;
     }
@@ -173,12 +181,17 @@
       }
 
       .at-mention-action:hover,
-      .at-mention-action.focused {
+      .at-mention-action.focused,
+      .at-mention-action.armed {
         background: #3d4f6f;
       }
 
       .at-mention-action.focused {
         outline-color: #5b8fd9;
+      }
+
+      .at-mention-action.armed {
+        border-color: #5b8fd9;
       }
 
       .at-mention-key {
@@ -220,6 +233,10 @@
   let defaultField = "to";
   // Whether Alt is held: picking then only adds the recipient
   let altHeld = false;
+  // Ctrl (Command on macOS) and Shift held: the footer shows which actions
+  // Enter would do with them
+  let ctrlHeld = false;
+  let shiftHeld = false;
   // The action chosen with the keyboard at the bottom of the list (an index
   // into actionOrder()), or -1 while the arrow keys move through the contacts
   let actionIndex = -1;
@@ -244,7 +261,7 @@
     document.addEventListener("keydown", handleKeyDown, true);
     document.addEventListener("keyup", handleKeyUp, true);
     document.addEventListener("mousemove", trackPointer, true);
-    window.addEventListener("blur", () => setAltHeld(false));
+    window.addEventListener("blur", () => setHeld({}));
     document.addEventListener("click", handleDocumentClick);
     browser.runtime.onMessage.addListener(handleMessage);
     createDropdown();
@@ -353,12 +370,14 @@
    */
   function updateFooter() {
     const order = actionOrder();
+    const armed = armedActions();
     const actions = footer.querySelector(".at-mention-actions");
     actions.replaceChildren(...order.map((f) => footerButtons[f]));
     for (const [field, button] of Object.entries(footerButtons)) {
       const off = altHeld && field === "none";
       button.classList.toggle("default", field === defaultField);
       button.classList.toggle("focused", order.indexOf(field) === actionIndex);
+      button.classList.toggle("armed", armed.includes(field) && !off);
       button.setAttribute("aria-disabled", String(off));
       const key = shortcutText(shortcutFor(defaultField, field), altHeld);
       button.querySelector(".at-mention-key").textContent = off ? "" : key;
@@ -376,6 +395,20 @@
     hint.textContent = actionIndex < 0
       ? `Tab: choose an action \u00B7 ${altHint}`
       : `Arrows, ${KEY_NAMES.enter}: choose, do \u00B7 ${KEY_NAMES.shift}+Tab: back \u00B7 ${altHint}`;
+  }
+
+  /**
+   * The actions that Enter could still do with the Ctrl and Shift held now:
+   * those whose shortcut has every one of them (Ctrl alone arms Ctrl+Enter
+   * and Ctrl+Shift+Enter). None with no modifier held, and none while an
+   * action is chosen with the arrows, as Enter then does that one.
+   */
+  function armedActions() {
+    if (actionIndex >= 0 || !(ctrlHeld || shiftHeld)) return [];
+    return actionOrder().filter((field) => {
+      const keys = shortcutFor(defaultField, field);
+      return (!ctrlHeld || keys.ctrl) && (!shiftHeld || keys.shift);
+    });
   }
 
   /**
@@ -408,13 +441,26 @@
   }
 
   /**
-   * Follow the Alt key while the dropdown is open
+   * Follow Alt, Ctrl and Shift while the dropdown is open. On keyup the
+   * event still reports the key being released as held, so that one is
+   * left out.
    */
-  function setAltHeld(held) {
-    if (held !== altHeld) {
-      altHeld = held;
+  function setHeld({ alt = false, ctrl = false, shift = false }) {
+    if (alt !== altHeld || ctrl !== ctrlHeld || shift !== shiftHeld) {
+      altHeld = alt;
+      ctrlHeld = ctrl;
+      shiftHeld = shift;
       updateFooter();
     }
+  }
+
+  function heldDuring(event, released = "") {
+    const held = modifiers(event);
+    return {
+      alt: held.alt && released !== "Alt",
+      ctrl: held.ctrl && released !== (IS_MAC ? "Meta" : "Control"),
+      shift: held.shift && released !== "Shift"
+    };
   }
 
   /**
@@ -678,7 +724,7 @@
     list.replaceChildren();
     dropdownHost.remove();
     actionIndex = -1;
-    altHeld = false;
+    altHeld = ctrlHeld = shiftHeld = false;
     updateFooter();
     selectedIndex = -1;
     currentContacts = [];
@@ -719,7 +765,7 @@
 
     if (!dropdownHost.isConnected) return;
 
-    setAltHeld(event.altKey);
+    setHeld(heldDuring(event));
 
     if (actionIndex >= 0) {
       handleActionKey(event);
@@ -813,16 +859,16 @@
   }
 
   /**
-   * Follow the release of Alt. Releasing Alt on its own would also move the
-   * focus to the menu bar, away from the message, so that is held back while
-   * the dropdown is open.
+   * Follow the release of a modifier. Releasing Alt on its own would also
+   * move the focus to the menu bar, away from the message, so that is held
+   * back while the dropdown is open.
    */
   function handleKeyUp(event) {
     if (!dropdownHost.isConnected) return;
     if (event.key === "Alt") {
       event.preventDefault();
     }
-    setAltHeld(event.altKey && event.key !== "Alt");
+    setHeld(heldDuring(event, event.key));
   }
 
   /**

@@ -23,7 +23,7 @@ or both will react to the trigger character.
 - Every address of a contact is offered, not only the first two, and the search ignores case and diacritics: `@ruz` finds Růžička. Several words narrow the search down (`@jan nov`).
 - A blocklist keeps contacts out of the suggestions.
 - The trigger character can be changed from `@` to something else.
-- Every action has a shortcut, shown at the bottom of the suggestion list: Enter mentions the contact and adds it to the default field (To, unless the settings say otherwise), Shift+Enter to the other of To and Cc, Ctrl+Enter only mentions it, and Ctrl+Shift+Enter adds it to Bcc. On macOS, Command takes the place of Ctrl.
+- Every action has a shortcut, shown at the bottom of the suggestion list: Enter mentions the contact and adds it to the default field (To, unless the settings say otherwise), Shift+Enter to the other of To and Cc, Ctrl+Enter only mentions it, and Ctrl+Shift+Enter adds it to Bcc. On macOS, Command takes the place of Ctrl. While Ctrl or Shift is held, the actions they lead to are highlighted.
 - Add Alt to the To, Cc or Bcc shortcut to add the contact to that field without the mention: the typed `@query` goes away, so you can add a recipient without leaving the message body. Holding Alt shows this in the list.
 - A contact who is already a recipient moves to the field you chose.
 - The dropdown and the settings page follow Thunderbird's light or dark theme.
@@ -92,7 +92,9 @@ Builds](CONTRIBUTING.md#reproducible-builds) explains how.
 The bottom of the list shows what each shortcut does: Enter mentions the
 contact and adds it to To (or to the field chosen in the settings),
 Shift+Enter to Cc, Ctrl+Enter only mentions it, and Ctrl+Shift+Enter adds it
-to Bcc. On macOS, Command takes the place of Ctrl.
+to Bcc. On macOS, Command takes the place of Ctrl. While you hold Ctrl or
+Shift, the actions they lead to light up, so you see what Enter will do
+before you press it.
 
 Hold Alt, and the same shortcuts add the contact to To, Cc or Bcc without the
 mention: the typed `@nov` disappears, and the list says so.
