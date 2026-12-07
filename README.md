@@ -1,7 +1,7 @@
 <div align="center">
 	<br>
 	<br>
-	<img src="src/icon-96.png" alt="Whorl Enhanced" height="96">
+	<img src="src/icon.svg" alt="Whorl Enhanced" height="96">
 	<br>
 	<br>
 	<h1>Whorl Enhanced</h1>
@@ -104,7 +104,7 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 
 - `src/` is the extension itself. `contacts.js` parses vCards and recipients and matches contacts against the query, `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
 - `pack-release` (Linux, macOS, WSL) and `pack-release.cmd` (Windows) build the XPI with `pack-release.py`.
-- `scripts/` has `resize-icons.ps1`, which makes the 16 and 32 px icons from the 96 px one.
+- `src/icon.svg` is the add-on's icon, used at every size; it is the source, edit it directly.
 - `tests/` has the unit tests.
 - `dist/` is where built XPI files go.
 

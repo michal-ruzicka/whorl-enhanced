@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tab moves from the contacts to the actions at the bottom of the list, where
   the arrow keys choose one and Enter does it, so no key combination is
   needed; Shift+Tab goes back. Tab no longer picks a contact; Enter does.
+- A new icon, an @ opening into a whorl, in white line art on a black disc,
+  sets the fork apart from the upstream Whorl. It is a single SVG used at every
+  size, so the PNG icons are gone.
 - A contact who is already a recipient moves to the field just chosen. Before,
   a mention into Cc left a contact in To where it was.
 
