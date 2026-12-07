@@ -40,6 +40,15 @@ https://github.com/dend/whorl (forked at upstream commit 13bc984, 1.0.11).
   "simpleMailRedirection.contacts", search})`, an undocumented API that
   CardBook keeps for another add-on (see `background.js` in CardBook's XPI,
   `externalListener`). Its card shape is foreign data: validate every field.
+- The compose window gets `contacts.js` too (`scripting.compose` registers
+  it before `compose-script.js`), for the pick shortcuts (`pickFor()`).
+- In the compose window Ctrl+Enter sends the message and Ctrl+Shift+Enter
+  sends it later (`key_send`, `key_sendLater`): while the dropdown is open,
+  the keydown handler must `preventDefault()` and `stopPropagation()` every
+  Enter, or picking a contact sends the message. Checked in Thunderbird 153
+  with trusted key events (Marionette `PerformActions`, after
+  `SwitchToWindow` to the compose window - keys go to Marionette's current
+  window, not the focused one).
 - The add-on ID `whorl-enhanced@ruzicka.mich` must never change: Thunderbird
   keys the installed add-on and its stored settings by it.
 - Thunderbird does not require signed add-ons; the XPI is installed with

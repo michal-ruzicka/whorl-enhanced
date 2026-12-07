@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The suggestion list can be driven from the keyboard alone, and shows how at
+  its bottom: Enter mentions the contact and adds it to the default field
+  (a setting, To unless changed), Shift+Enter to the other of To and Cc,
+  Ctrl+Enter only mentions it and Ctrl+Shift+Enter adds it to Bcc (Command
+  instead of Ctrl on macOS). The same actions can be clicked. They replace the
+  To/Cc/None switch, which held for the whole message.
+- With Alt, the To, Cc and Bcc shortcuts add the contact without the mention
+  and remove the typed query, which adds a recipient without leaving the
+  message body. Holding Alt switches the list's hints to this.
+- A contact who is already a recipient moves to the field just chosen. Before,
+  a mention into Cc left a contact in To where it was.
+
 ## [v1.1.0] – 2026-12-02
 
 First release of the Whorl Enhanced fork. It installs as a separate add-on
