@@ -235,6 +235,9 @@
   // Shortcuts are written the way the platform writes them. On macOS, Command
   // takes the place of Ctrl, as it does in Thunderbird's own shortcuts.
   const IS_MAC = /^Mac/.test(navigator.platform);
+  // Keys that only modify others; any other key pressed with Ctrl or Shift
+  // held uses them up
+  const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "AltGraph", "Meta", "OS"]);
   const KEY_NAMES = IS_MAC
     ? { ctrl: "\u2318", shift: "\u21E7", alt: "\u2325", enter: "\u21A9", join: "" }
     : { ctrl: "Ctrl", shift: "Shift", alt: "Alt", enter: "Enter", join: "+" };
@@ -257,6 +260,10 @@
   // Enter would do with them
   let ctrlHeld = false;
   let shiftHeld = false;
+  // Whether the held Ctrl or Shift went into another key (Shift+Tab, Shift
+  // with an arrow): they then say nothing about Enter, and the footer shows
+  // no actions for them until they are released
+  let heldUsed = false;
   // The action chosen with the keyboard at the bottom of the list (an index
   // into actionOrder()), or -1 while the arrow keys move through the contacts
   let actionIndex = -1;
@@ -451,7 +458,7 @@
    * action is chosen with the arrows, as Enter then does that one.
    */
   function armedActions() {
-    if (actionIndex >= 0 || !(ctrlHeld || shiftHeld)) return [];
+    if (actionIndex >= 0 || heldUsed || !(ctrlHeld || shiftHeld)) return [];
     return actionOrder().filter((field) => {
       const keys = shortcutFor(defaultField, field);
       return (!ctrlHeld || keys.ctrl) && (!shiftHeld || keys.shift);
@@ -491,13 +498,16 @@
   /**
    * Follow Alt, Ctrl and Shift while the dropdown is open. On keyup the
    * event still reports the key being released as held, so that one is
-   * left out.
+   * left out. `used` says the held keys went into another key; that lasts
+   * until neither Ctrl nor Shift is held.
    */
-  function setHeld({ alt = false, ctrl = false, shift = false }) {
-    if (alt !== altHeld || ctrl !== ctrlHeld || shift !== shiftHeld) {
+  function setHeld({ alt = false, ctrl = false, shift = false }, used = heldUsed) {
+    if (!ctrl && !shift) used = false;
+    if (alt !== altHeld || ctrl !== ctrlHeld || shift !== shiftHeld || used !== heldUsed) {
       altHeld = alt;
       ctrlHeld = ctrl;
       shiftHeld = shift;
+      heldUsed = used;
       updateFooter();
     }
   }
@@ -772,7 +782,7 @@
     list.replaceChildren();
     dropdownHost.remove();
     actionIndex = -1;
-    altHeld = ctrlHeld = shiftHeld = false;
+    altHeld = ctrlHeld = shiftHeld = heldUsed = false;
     updateFooter();
     selectedIndex = -1;
     currentContacts = [];
@@ -813,7 +823,7 @@
 
     if (!dropdownHost.isConnected) return;
 
-    setHeld(heldDuring(event));
+    setHeld(heldDuring(event), heldUsed || !MODIFIER_KEYS.has(event.key));
 
     if (actionIndex >= 0) {
       handleActionKey(event);
