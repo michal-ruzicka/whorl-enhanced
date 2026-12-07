@@ -28,7 +28,7 @@
     }
 
     .at-mention-list {
-      max-height: 200px;
+      max-height: 260px;
       overflow-y: auto;
     }
 
@@ -76,7 +76,7 @@
     }
 
     .at-mention-action.default {
-      border-color: #1a73e8;
+      font-weight: 600;
     }
 
     .at-mention-action[aria-disabled="true"] {
@@ -100,8 +100,7 @@
       color: #b35c00;
     }
 
-    .at-mention-title,
-    .at-mention-hint {
+    .at-mention-title {
       white-space: nowrap;
     }
 
@@ -180,10 +179,6 @@
 
       .at-mention-action.focused {
         outline-color: #5b8fd9;
-      }
-
-      .at-mention-action.default {
-        border-color: #5b8fd9;
       }
 
       .at-mention-key {
@@ -374,7 +369,7 @@
       : `Hold ${KEY_NAMES.alt}: no mention`;
     hint.textContent = actionIndex < 0
       ? `Tab: choose an action \u00B7 ${altHint}`
-      : `Arrows: choose \u00B7 Enter: do it \u00B7 ${KEY_NAMES.shift}+Tab: back \u00B7 ${altHint}`;
+      : `Arrows, ${KEY_NAMES.enter}: choose, do \u00B7 ${KEY_NAMES.shift}+Tab: back \u00B7 ${altHint}`;
   }
 
   /**
