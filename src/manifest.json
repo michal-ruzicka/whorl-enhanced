@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Whorl Enhanced",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "@mention contacts in your emails with autocomplete. A fork of Whorl by Den Delimarsky.",
   "author": "Michal Růžička",
   "browser_specific_settings": {
@@ -19,9 +19,9 @@
     "open_in_tab": true
   },
   "icons": {
-    "16": "icon-16.png",
-    "32": "icon-32.png",
-    "48": "icon-48.png",
-    "96": "icon-96.png"
+    "16": "icon.svg",
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "96": "icon.svg"
   }
 }

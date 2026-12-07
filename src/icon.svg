@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Whorl Enhanced</title>
+  <!--
+    An @ whose outer stroke opens into a whorl: white line art on a black
+    disc, so it reads on light and dark backgrounds alike. The spiral is
+    Archimedean, r = 15.5 + 3.4t around (46, 48), from t = -0.55 to 6.75
+    (y pointing up), sampled at 29 points and joined as Catmull-Rom curves.
+  -->
+  <circle cx="48" cy="48" r="47" fill="#111"/>
+  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="42.5" cy="48" r="8.5"/>
+    <path d="M51.5 38.5V49Q51.5 55.1 57.6 55.1"/>
+    <path d="M57.6 55.1 C58 54.6 59.3 53.3 59.9 52.1 C60.5 51 61.1 49.8 61.4 48.4 C61.7 47.1 61.9 45.7 61.9 44.3 C61.8 42.8 61.6 41.3 61.1 39.9 C60.7 38.4 60 37 59.2 35.6 C58.3 34.3 57.2 33 56 31.9 C54.8 30.8 53.3 29.8 51.8 29 C50.2 28.3 48.5 27.6 46.7 27.3 C45 26.9 43 26.8 41.2 26.9 C39.3 27.1 37.3 27.5 35.5 28.1 C33.6 28.8 31.8 29.7 30.1 30.8 C28.4 32 26.8 33.4 25.5 35 C24.1 36.7 22.9 38.5 22 40.5 C21.1 42.5 20.4 44.7 20 46.9 C19.6 49.1 19.5 51.5 19.7 53.9 C19.9 56.2 20.5 58.6 21.3 60.8 C22.2 63.1 23.4 65.4 24.8 67.4 C26.3 69.4 28.1 71.3 30 72.9 C32 74.5 34.3 76 36.7 77 C39.1 78.1 41.8 78.9 44.5 79.3 C47.2 79.7 50 79.8 52.8 79.5 C55.6 79.2 58.4 78.5 61.1 77.5 C63.8 76.4 66.4 75 68.8 73.3 C71.1 71.5 73.4 69.4 75.3 67 C77.1 64.7 78.8 61.9 80 59.1 C81.3 56.3 82.2 53.1 82.6 50 C83.1 46.9 83.1 43.5 82.8 40.3 C82.4 37.1 80.7 32.3 80.3 30.7"/>
+  </g>
+</svg>

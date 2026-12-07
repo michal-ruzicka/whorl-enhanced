@@ -1,7 +1,7 @@
 <div align="center">
 	<br>
 	<br>
-	<img src="src/icon-96.png" alt="Whorl Enhanced" height="96">
+	<img src="src/icon.svg" alt="Whorl Enhanced" height="96">
 	<br>
 	<br>
 	<h1>Whorl Enhanced</h1>
@@ -23,10 +23,11 @@ or both will react to the trigger character.
 - Every address of a contact is offered, not only the first two, and the search ignores case and diacritics: `@ruz` finds Růžička. Several words narrow the search down (`@jan nov`).
 - A blocklist keeps contacts out of the suggestions.
 - The trigger character can be changed from `@` to something else.
-- People you mention are added to the To or the Cc field. The default is a setting, and the suggestion list switches between To and Cc for the message you are writing. Shift+Enter, Shift+Tab or Shift+click adds a contact to the other field once.
-- A contact mentioned into To who is already in Cc or Bcc is moved to To. One mentioned into Cc who is in Bcc is moved to Cc; one already in To stays there.
+- Every action has a shortcut, shown at the bottom of the suggestion list: Enter mentions the contact and adds it to the default field (To, unless the settings say otherwise), Shift+Enter to the other of To and Cc, Ctrl+Enter only mentions it, and Ctrl+Shift+Enter adds it to Bcc. On macOS, Command takes the place of Ctrl. While Ctrl or Shift is held, the actions they lead to are highlighted, the held keys in bold.
+- Add Alt to the To, Cc or Bcc shortcut to add the contact to that field without the mention: the typed `@query` goes away, so you can add a recipient without leaving the message body. Holding Alt shows this in the list.
+- A contact who is already a recipient moves to the field you chose.
 - The dropdown and the settings page follow Thunderbird's light or dark theme.
-- Arrow keys move through the list, Enter or Tab picks a contact, Shift+Enter or Shift+Tab picks it for the other recipient field, and Escape closes the list.
+- Arrow keys move through the list, Enter picks a contact (with the modifiers above), and Escape closes the list. Tab moves to the actions at the bottom of the list: the arrow keys choose one, Enter does it (Alt+Enter without the mention), and Tab (or Shift+Tab) goes back to the contacts. Clicking a contact or an action works too, with the same modifiers.
 
 ## Requirements
 
@@ -81,10 +82,50 @@ Builds](CONTRIBUTING.md#reproducible-builds) explains how.
 
 1. Start a new message or a reply.
 2. In the body, type `@` and the start of a name or email address.
-3. Pick a contact with the arrow keys and Enter or Tab, or click it.
-4. The "Add to" buttons at the bottom of the list choose where mentioned contacts go in this message: To, Cc, or None. Hold Shift while picking to use the other of To and Cc just once.
+3. Choose a contact with the arrow keys and press Enter, or click it.
 
-The mention links to the person's email address, and they're added to the chosen field if they aren't a recipient there yet. If the message goes out as plain text, the mention is just `@Name`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-dark.png">
+  <img src="docs/dropdown.png" alt="The suggestion list for @nov: four contacts, below them the actions To, Cc, Mention only and Bcc with their shortcuts" width="560">
+</picture>
+
+The bottom of the list shows what each shortcut does: Enter mentions the
+contact and adds it to To (or to the field chosen in the settings),
+Shift+Enter to Cc, Ctrl+Enter only mentions it, and Ctrl+Shift+Enter adds it
+to Bcc. On macOS, Command takes the place of Ctrl. While you hold Ctrl or
+Shift, the actions they lead to light up, with the held keys in bold, so you
+see what Enter will do before you press it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-ctrl-dark.png">
+  <img src="docs/dropdown-ctrl.png" alt="The same list with Ctrl held: Mention only and Bcc are highlighted, Ctrl in bold in their shortcuts" width="360">
+</picture>
+
+Hold Alt, and the same shortcuts add the contact to To, Cc or Bcc without the
+mention: the typed `@nov` disappears, and the list says so.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-alt-dark.png">
+  <img src="docs/dropdown-alt.png" alt="The same list with Alt held: Add to recipients, no mention; Mention only is greyed out" width="360">
+</picture>
+
+Rather not hold three keys at once? Press Tab to move to the actions, choose
+one with the arrow keys and press Enter (Alt+Enter: without the mention).
+Tab again goes back to the contacts; Shift+Tab works both ways too.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-actions-dark.png">
+  <img src="docs/dropdown-actions.png" alt="The second contact selected and the Cc action chosen with the keyboard" width="360">
+</picture>
+
+The mention links to the person's email address, and they're added to the
+chosen field, or moved there if they are in another one. If the message goes
+out as plain text, the mention is just `@Name`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/mention-in-cc-dark.png">
+  <img src="docs/mention-in-cc.png" alt="The message after picking Ivan Novotný for Cc: he is in the Cc field and mentioned in the text" width="560">
+</picture>
 
 Backspace right after a mention removes the last word of the name first ("@John Smith" becomes "@John"), then the whole mention.
 
@@ -92,9 +133,11 @@ Backspace right after a mention removes the last word of the name first ("@John 
 
 To open the settings, find Whorl Enhanced in Add-ons and Themes and click Options, or right-click it and choose Options.
 
+<img src="docs/settings.png" alt="The Behavior and Contact Sources sections of the settings" width="600">
+
 - Trigger character (default `@`)
 - Maximum number of contacts in the list (default 10)
-- Where mentioned contacts are added by default: To, Cc, or nowhere
+- What Enter does: add mentioned contacts to To or Cc, or only mention them
 - Which sources to search: address books, current recipients, CardBook, custom contacts
 - Custom contacts (name and email)
 - Blocklist entries, matched against names and email addresses
@@ -103,8 +146,9 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 
 - `src/` is the extension itself. `contacts.js` parses vCards and recipients and matches contacts against the query, `background.js` searches contacts and handles recipients, `compose-script.js` runs the dropdown and inserts mentions, `compose-styles.css` styles mentions, and `options.html`, `options.js` and `options.css` are the settings page.
 - `pack-release` (Linux, macOS, WSL) and `pack-release.cmd` (Windows) build the XPI with `pack-release.py`.
-- `scripts/` has `resize-icons.ps1`, which makes the 16 and 32 px icons from the 96 px one.
+- `src/icon.svg` is the add-on's icon, used at every size; it is the source, edit it directly.
 - `tests/` has the unit tests.
+- `docs/` has the screenshots in this README, taken in Thunderbird 153 with made-up contacts, in the light and the dark theme.
 - `dist/` is where built XPI files go.
 
 ## Permissions

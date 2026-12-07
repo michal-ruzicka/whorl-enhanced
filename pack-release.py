@@ -47,17 +47,14 @@ FILES = [
     "compose-script.js",
     "compose-styles.css",
     "contacts.js",
-    "icon-16.png",
-    "icon-32.png",
-    "icon-48.png",
-    "icon-96.png",
+    "icon.svg",
     "manifest.json",
     "options.css",
     "options.html",
     "options.js",
 ]
 
-TEXT_SUFFIXES = {".css", ".html", ".js", ".json"}
+TEXT_SUFFIXES = {".css", ".html", ".js", ".json", ".svg"}
 
 # Entry time of a development build, which has no release date: the earliest
 # time a ZIP entry can carry
