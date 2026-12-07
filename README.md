@@ -82,16 +82,51 @@ Builds](CONTRIBUTING.md#reproducible-builds) explains how.
 
 1. Start a new message or a reply.
 2. In the body, type `@` and the start of a name or email address.
-3. Pick a contact with the arrow keys and Enter or Tab, or click it.
-4. The bottom of the list shows what each shortcut does: Enter, Shift+Enter, Ctrl+Enter (mention only) and Ctrl+Shift+Enter (Bcc). Hold Alt to add the contact to To, Cc or Bcc without a mention. Or press Tab, choose an action with the arrow keys and press Enter.
+3. Choose a contact with the arrow keys and press Enter, or click it.
 
-The mention links to the person's email address, and they're added to the chosen field, or moved there if they are in another one. If the message goes out as plain text, the mention is just `@Name`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/dropdown-dark.png">
+  <img src="media/dropdown.png" alt="The suggestion list for @nov: four contacts, below them the actions To, Cc, Mention only and Bcc with their shortcuts" width="560">
+</picture>
+
+The bottom of the list shows what each shortcut does: Enter mentions the
+contact and adds it to To (or to the field chosen in the settings),
+Shift+Enter to Cc, Ctrl+Enter only mentions it, and Ctrl+Shift+Enter adds it
+to Bcc. On macOS, Command takes the place of Ctrl.
+
+Hold Alt, and the same shortcuts add the contact to To, Cc or Bcc without the
+mention: the typed `@nov` disappears, and the list says so.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/dropdown-alt-dark.png">
+  <img src="media/dropdown-alt.png" alt="The same list with Alt held: Add to recipients, no mention; Mention only is greyed out" width="360">
+</picture>
+
+Rather not hold three keys at once? Press Tab to move to the actions, choose
+one with the arrow keys and press Enter (Alt+Enter: without the mention).
+Shift+Tab goes back to the contacts.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/dropdown-actions-dark.png">
+  <img src="media/dropdown-actions.png" alt="The second contact selected and the Cc action chosen with the keyboard" width="360">
+</picture>
+
+The mention links to the person's email address, and they're added to the
+chosen field, or moved there if they are in another one. If the message goes
+out as plain text, the mention is just `@Name`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/mention-in-cc-dark.png">
+  <img src="media/mention-in-cc.png" alt="The message after picking Ivan Novotný for Cc: he is in the Cc field and mentioned in the text" width="560">
+</picture>
 
 Backspace right after a mention removes the last word of the name first ("@John Smith" becomes "@John"), then the whole mention.
 
 ## Settings
 
 To open the settings, find Whorl Enhanced in Add-ons and Themes and click Options, or right-click it and choose Options.
+
+<img src="media/settings.png" alt="The Behavior and Contact Sources sections of the settings" width="600">
 
 - Trigger character (default `@`)
 - Maximum number of contacts in the list (default 10)
@@ -106,6 +141,7 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 - `pack-release` (Linux, macOS, WSL) and `pack-release.cmd` (Windows) build the XPI with `pack-release.py`.
 - `src/icon.svg` is the add-on's icon, used at every size; it is the source, edit it directly.
 - `tests/` has the unit tests.
+- `media/` has the screenshots in this README, taken in Thunderbird 153 with made-up contacts, in the light and the dark theme.
 - `dist/` is where built XPI files go.
 
 ## Permissions
