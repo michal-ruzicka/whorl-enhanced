@@ -26,7 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Enter does.
 - While Ctrl or Shift is held, the actions that Enter would do with them are
   highlighted at the bottom of the list (Ctrl: mention only and Bcc; with
-  Shift as well: Bcc alone), so the outcome shows before Enter is pressed.
+  Shift as well: Bcc alone), with the held keys in bold in their shortcuts,
+  so the outcome shows before Enter is pressed.
 - A new icon, an @ opening into a whorl, in white line art on a black disc,
   sets the fork apart from the upstream Whorl. It is a single SVG used at every
   size, so the PNG icons are gone.

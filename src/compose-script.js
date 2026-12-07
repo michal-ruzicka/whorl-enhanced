@@ -99,6 +99,9 @@
     .at-mention-key {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10px;
+      /* Bold in a shortcut marks the held keys, so the default action's
+         bold label must not carry over */
+      font-weight: 400;
       color: #666666;
       white-space: nowrap;
     }
@@ -106,6 +109,15 @@
     .at-mention-alt .at-mention-key,
     .at-mention-alt .at-mention-title {
       color: #b35c00;
+    }
+
+    .at-mention-held {
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .at-mention-alt .at-mention-held {
+      color: #8a4500;
     }
 
     .at-mention-title {
@@ -201,6 +213,14 @@
       .at-mention-alt .at-mention-key,
       .at-mention-alt .at-mention-title {
         color: #f0a050;
+      }
+
+      .at-mention-held {
+        color: #ffffff;
+      }
+
+      .at-mention-alt .at-mention-held {
+        color: #ffc080;
       }
     }
   `;
@@ -351,15 +371,37 @@
   }
 
   /**
+   * The keys of a shortcut, as names in KEY_NAMES: ["ctrl", "shift", "enter"]
+   */
+  function shortcutKeys({ shift, ctrl }, alt) {
+    const keys = [];
+    if (alt) keys.push("alt");
+    if (ctrl) keys.push("ctrl");
+    if (shift) keys.push("shift");
+    keys.push("enter");
+    return keys;
+  }
+
+  /**
    * The text of a shortcut, such as "Ctrl+Shift+Enter"
    */
-  function shortcutText({ shift, ctrl }, alt) {
-    const keys = [];
-    if (alt) keys.push(KEY_NAMES.alt);
-    if (ctrl) keys.push(KEY_NAMES.ctrl);
-    if (shift) keys.push(KEY_NAMES.shift);
-    keys.push(KEY_NAMES.enter);
-    return keys.join(KEY_NAMES.join);
+  function shortcutText(keys) {
+    return keys.map((k) => KEY_NAMES[k]).join(KEY_NAMES.join);
+  }
+
+  /**
+   * Write a shortcut into an element, each key in a span; the keys in
+   * `held` are marked as held (shown in bold)
+   */
+  function showShortcut(element, keys, held) {
+    element.replaceChildren();
+    keys.forEach((k, i) => {
+      if (i > 0 && KEY_NAMES.join) element.append(KEY_NAMES.join);
+      const span = document.createElement("span");
+      span.textContent = KEY_NAMES[k];
+      if (held[k]) span.className = "at-mention-held";
+      element.append(span);
+    });
   }
 
   /**
@@ -379,8 +421,13 @@
       button.classList.toggle("focused", order.indexOf(field) === actionIndex);
       button.classList.toggle("armed", armed.includes(field) && !off);
       button.setAttribute("aria-disabled", String(off));
-      const key = shortcutText(shortcutFor(defaultField, field), altHeld);
-      button.querySelector(".at-mention-key").textContent = off ? "" : key;
+      const keys = shortcutKeys(shortcutFor(defaultField, field), altHeld);
+      const key = shortcutText(keys);
+      // In the actions the held modifiers lead to, those keys are in bold
+      const held = armed.includes(field)
+        ? { alt: altHeld, ctrl: ctrlHeld, shift: shiftHeld }
+        : {};
+      showShortcut(button.querySelector(".at-mention-key"), off ? [] : keys, held);
       button.title = field === "none"
         ? `Mention without adding a recipient (${key})`
         : altHeld
