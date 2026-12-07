@@ -85,8 +85,8 @@ Builds](CONTRIBUTING.md#reproducible-builds) explains how.
 3. Choose a contact with the arrow keys and press Enter, or click it.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/dropdown-dark.png">
-  <img src="media/dropdown.png" alt="The suggestion list for @nov: four contacts, below them the actions To, Cc, Mention only and Bcc with their shortcuts" width="560">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-dark.png">
+  <img src="docs/dropdown.png" alt="The suggestion list for @nov: four contacts, below them the actions To, Cc, Mention only and Bcc with their shortcuts" width="560">
 </picture>
 
 The bottom of the list shows what each shortcut does: Enter mentions the
@@ -98,8 +98,8 @@ Hold Alt, and the same shortcuts add the contact to To, Cc or Bcc without the
 mention: the typed `@nov` disappears, and the list says so.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/dropdown-alt-dark.png">
-  <img src="media/dropdown-alt.png" alt="The same list with Alt held: Add to recipients, no mention; Mention only is greyed out" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-alt-dark.png">
+  <img src="docs/dropdown-alt.png" alt="The same list with Alt held: Add to recipients, no mention; Mention only is greyed out" width="360">
 </picture>
 
 Rather not hold three keys at once? Press Tab to move to the actions, choose
@@ -107,8 +107,8 @@ one with the arrow keys and press Enter (Alt+Enter: without the mention).
 Shift+Tab goes back to the contacts.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/dropdown-actions-dark.png">
-  <img src="media/dropdown-actions.png" alt="The second contact selected and the Cc action chosen with the keyboard" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-actions-dark.png">
+  <img src="docs/dropdown-actions.png" alt="The second contact selected and the Cc action chosen with the keyboard" width="360">
 </picture>
 
 The mention links to the person's email address, and they're added to the
@@ -116,8 +116,8 @@ chosen field, or moved there if they are in another one. If the message goes
 out as plain text, the mention is just `@Name`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/mention-in-cc-dark.png">
-  <img src="media/mention-in-cc.png" alt="The message after picking Ivan Novotný for Cc: he is in the Cc field and mentioned in the text" width="560">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/mention-in-cc-dark.png">
+  <img src="docs/mention-in-cc.png" alt="The message after picking Ivan Novotný for Cc: he is in the Cc field and mentioned in the text" width="560">
 </picture>
 
 Backspace right after a mention removes the last word of the name first ("@John Smith" becomes "@John"), then the whole mention.
@@ -126,7 +126,7 @@ Backspace right after a mention removes the last word of the name first ("@John 
 
 To open the settings, find Whorl Enhanced in Add-ons and Themes and click Options, or right-click it and choose Options.
 
-<img src="media/settings.png" alt="The Behavior and Contact Sources sections of the settings" width="600">
+<img src="docs/settings.png" alt="The Behavior and Contact Sources sections of the settings" width="600">
 
 - Trigger character (default `@`)
 - Maximum number of contacts in the list (default 10)
@@ -141,7 +141,7 @@ To open the settings, find Whorl Enhanced in Add-ons and Themes and click Option
 - `pack-release` (Linux, macOS, WSL) and `pack-release.cmd` (Windows) build the XPI with `pack-release.py`.
 - `src/icon.svg` is the add-on's icon, used at every size; it is the source, edit it directly.
 - `tests/` has the unit tests.
-- `media/` has the screenshots in this README, taken in Thunderbird 153 with made-up contacts, in the light and the dark theme.
+- `docs/` has the screenshots in this README, taken in Thunderbird 153 with made-up contacts, in the light and the dark theme.
 - `dist/` is where built XPI files go.
 
 ## Permissions
