@@ -22,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   message body. Holding Alt switches the list's hints to this.
 - Tab moves from the contacts to the actions at the bottom of the list, where
   the arrow keys choose one and Enter does it, so no key combination is
-  needed; Shift+Tab goes back. Tab no longer picks a contact; Enter does.
+  needed; Tab again, or Shift+Tab, goes back. Tab no longer picks a contact;
+  Enter does.
 - While Ctrl or Shift is held, the actions that Enter would do with them are
   highlighted at the bottom of the list (Ctrl: mention only and Bcc; with
   Shift as well: Bcc alone), so the outcome shows before Enter is pressed.

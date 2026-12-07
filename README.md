@@ -27,7 +27,7 @@ or both will react to the trigger character.
 - Add Alt to the To, Cc or Bcc shortcut to add the contact to that field without the mention: the typed `@query` goes away, so you can add a recipient without leaving the message body. Holding Alt shows this in the list.
 - A contact who is already a recipient moves to the field you chose.
 - The dropdown and the settings page follow Thunderbird's light or dark theme.
-- Arrow keys move through the list, Enter picks a contact (with the modifiers above), and Escape closes the list. Tab moves to the actions at the bottom of the list: the arrow keys choose one, Enter does it (Alt+Enter without the mention), and Shift+Tab goes back to the contacts. Clicking a contact or an action works too, with the same modifiers.
+- Arrow keys move through the list, Enter picks a contact (with the modifiers above), and Escape closes the list. Tab moves to the actions at the bottom of the list: the arrow keys choose one, Enter does it (Alt+Enter without the mention), and Tab (or Shift+Tab) goes back to the contacts. Clicking a contact or an action works too, with the same modifiers.
 
 ## Requirements
 
@@ -106,7 +106,7 @@ mention: the typed `@nov` disappears, and the list says so.
 
 Rather not hold three keys at once? Press Tab to move to the actions, choose
 one with the arrow keys and press Enter (Alt+Enter: without the mention).
-Shift+Tab goes back to the contacts.
+Tab again goes back to the contacts; Shift+Tab works both ways too.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dropdown-actions-dark.png">

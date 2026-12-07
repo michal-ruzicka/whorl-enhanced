@@ -394,7 +394,7 @@
       : `Hold ${KEY_NAMES.alt}: no mention`;
     hint.textContent = actionIndex < 0
       ? `Tab: choose an action \u00B7 ${altHint}`
-      : `Arrows, ${KEY_NAMES.enter}: choose, do \u00B7 ${KEY_NAMES.shift}+Tab: back \u00B7 ${altHint}`;
+      : `Arrows, ${KEY_NAMES.enter}: choose, do \u00B7 Tab: back \u00B7 ${altHint}`;
   }
 
   /**
@@ -801,11 +801,11 @@
         break;
 
       case "Tab":
-        // Tab goes to the actions; Shift+Tab, which has nowhere to go back
-        // to, is kept from leaving the message too
+        // Tab and Shift+Tab switch between the contacts and the actions:
+        // with only two places to go, both directions lead to the other one
         event.preventDefault();
         event.stopPropagation();
-        if (!event.shiftKey && selectedIndex >= 0) {
+        if (selectedIndex >= 0) {
           setActionIndex(0);
         }
         break;
@@ -820,7 +820,8 @@
   /**
    * Keys while an action at the bottom of the list is chosen: the arrows move
    * among the actions, Enter does the chosen one for the selected contact
-   * (with Alt, without the mention), Shift+Tab goes back to the contacts
+   * (with Alt, without the mention), Tab or Shift+Tab goes back to the
+   * contacts
    */
   function handleActionKey(event) {
     switch (event.key) {
@@ -835,9 +836,7 @@
       case "Tab":
         event.preventDefault();
         event.stopPropagation();
-        if (event.shiftKey) {
-          setActionIndex(-1);
-        }
+        setActionIndex(-1);
         break;
 
       case "Enter": {
