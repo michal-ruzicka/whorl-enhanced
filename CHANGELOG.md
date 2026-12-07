@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A contact who is already a recipient moves to the field just chosen. Before,
   a mention into Cc left a contact in To where it was.
 
+### Fixed
+
+- The suggestion list highlighted the contact under the mouse pointer as well
+  as the one chosen with the arrow keys, so a pointer resting over the list
+  left a second contact highlighted. Only the chosen one is highlighted now,
+  and the list opening or changing under a pointer at rest no longer moves the
+  choice to it; moving the mouse still does.
+
 ## [v1.1.0] – 2026-12-02
 
 First release of the Whorl Enhanced fork. It installs as a separate add-on
