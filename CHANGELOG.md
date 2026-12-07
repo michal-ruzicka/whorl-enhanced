@@ -7,49 +7,54 @@ which this fork starts from.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [v1.2.0] – 2026-12-07
+
+The suggestion list can be driven from the keyboard alone, and picks
+contacts into Bcc as well.
+
+### Added
+
+- Four actions at the bottom of the suggestion list, each with its shortcut,
+  which can also be clicked: Enter mentions the contact and adds it to the
+  default field (a setting, To unless changed), Shift+Enter to the other of
+  To and Cc, Ctrl+Enter only mentions it, and Ctrl+Shift+Enter adds it to
+  Bcc. On macOS, Command takes the place of Ctrl.
+- With Alt, the To, Cc and Bcc shortcuts add the contact without the mention
+  and remove the typed `@query`, which adds a recipient without leaving the
+  message body. Holding Alt switches the list's labels to this.
+- Tab or Shift+Tab moves between the contacts and the actions; among the
+  actions the arrow keys choose one and Enter does it, so no key combination
+  is needed.
+- While Ctrl or Shift is held, the actions it leads to are highlighted, with
+  the held keys in bold in their shortcuts, so the outcome shows before Enter
+  is pressed.
 
 ### Changed
 
-- The suggestion list can be driven from the keyboard alone, and shows how at
-  its bottom: Enter mentions the contact and adds it to the default field
-  (a setting, To unless changed), Shift+Enter to the other of To and Cc,
-  Ctrl+Enter only mentions it and Ctrl+Shift+Enter adds it to Bcc (Command
-  instead of Ctrl on macOS). The same actions can be clicked. They replace the
-  To/Cc/None switch, which held for the whole message.
-- With Alt, the To, Cc and Bcc shortcuts add the contact without the mention
-  and remove the typed query, which adds a recipient without leaving the
-  message body. Holding Alt switches the list's hints to this.
-- Tab moves from the contacts to the actions at the bottom of the list, where
-  the arrow keys choose one and Enter does it, so no key combination is
-  needed; Tab again, or Shift+Tab, goes back, while the arrow keys stay
-  among the actions. Tab no longer picks a contact; Enter does.
-- While Ctrl or Shift is held, the actions that Enter would do with them are
-  highlighted at the bottom of the list (Ctrl: mention only and Bcc; with
-  Shift as well: Bcc alone), with the held keys in bold in their shortcuts,
-  so the outcome shows before Enter is pressed.
+- The four actions replace the To, Cc and None buttons, which held for the
+  whole message. Tab and Shift+Tab no longer pick a contact; Enter,
+  Shift+Enter or a click does.
+- A contact who is already a recipient moves to the field just chosen.
+  Before, a mention into Cc left a contact in To where it was.
 - A new icon, an @ opening into a whorl, in white line art on a black disc,
-  sets the fork apart from the upstream Whorl. It is a single SVG used at every
-  size, so the PNG icons are gone.
-- A contact who is already a recipient moves to the field just chosen. Before,
-  a mention into Cc left a contact in To where it was.
+  sets the fork apart from the upstream Whorl. It is a single SVG used at
+  every size, so the PNG icons are gone.
 
 ### Fixed
 
-- The suggestion list highlighted the contact under the mouse pointer as well
-  as the one chosen with the arrow keys, so a pointer resting over the list
-  left a second contact highlighted. Only the chosen one is highlighted now,
-  and the list opening or changing under a pointer at rest no longer moves the
-  choice to it; moving the mouse still does.
-- Each letter typed after `@` starts its own contact lookup, and a late
-  answer could reopen the list after the contact was picked or the `@query`
-  deleted, a list that then reacted to nothing. Ctrl+Enter or
-  Ctrl+Shift+Enter pressed before the first answer arrived went to
-  Thunderbird and sent the message (or queued it for later) with the bare
-  `@query` in it, and a late answer to an older lookup could pick the wrong
-  contact. Only the answer to the latest lookup counts now, closing the list
-  drops pending ones, and those keys wait for the first answer and pick its
-  first contact.
+- The contact under the mouse pointer was highlighted as well as the one
+  chosen with the arrow keys, so a pointer resting over the list left a
+  second contact highlighted. Only the chosen one is highlighted now, and the
+  list opening or changing under a pointer at rest no longer moves the choice
+  to it; moving the mouse still does.
+- Each letter typed after `@` starts its own contact lookup, and with a slow
+  address book (CardBook, large books) a late answer could replace a newer
+  one, or reopen the list after the contact had been picked or the `@query`
+  deleted; that list then reacted to nothing until the window was closed.
+  Only the answer to the latest lookup counts now. Ctrl+Enter or
+  Ctrl+Shift+Enter pressed before the first answer waits for it and picks
+  its first contact, instead of reaching Thunderbird, which would send the
+  message with the bare `@query` in it.
 
 ## [v1.1.0] – 2026-12-02
 
@@ -144,6 +149,6 @@ First release of the Whorl Enhanced fork. It installs as a separate add-on
 - Existing scripts are unregistered before they're registered again.
 
 
-[Unreleased]: https://github.com/michal-ruzicka/whorl-enhanced/compare/v1.1.0...HEAD
+[v1.2.0]: https://github.com/michal-ruzicka/whorl-enhanced/compare/v1.1.0...v1.2.0
 [v1.1.0]: https://github.com/michal-ruzicka/whorl-enhanced/compare/1.0.11...v1.1.0
 [1.0.11]: https://github.com/dend/whorl/tree/1.0.11
