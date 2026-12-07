@@ -49,6 +49,11 @@ https://github.com/dend/whorl (forked at upstream commit 13bc984, 1.0.11).
   with trusted key events (Marionette `PerformActions`, after
   `SwitchToWindow` to the compose window - keys go to Marionette's current
   window, not the focused one).
+- Contact lookups are asynchronous (CardBook and big books are slow), one per
+  keystroke: `compose-script.js` numbers them (`lookupId`) and drops stale
+  answers, and holds a Ctrl+Enter that comes before the list first opens.
+  The e2e harness slows lookups by replacing `getContactsForCompose` on the
+  background page (needs `extensions.webextensions.remote=false`).
 - The add-on ID `whorl-enhanced@ruzicka.mich` must never change: Thunderbird
   keys the installed add-on and its stored settings by it.
 - Thunderbird does not require signed add-ons; the XPI is installed with

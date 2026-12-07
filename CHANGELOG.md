@@ -41,6 +41,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   left a second contact highlighted. Only the chosen one is highlighted now,
   and the list opening or changing under a pointer at rest no longer moves the
   choice to it; moving the mouse still does.
+- Each letter typed after `@` starts its own contact lookup, and a late
+  answer could reopen the list after the contact was picked or the `@query`
+  deleted, a list that then reacted to nothing. Ctrl+Enter or
+  Ctrl+Shift+Enter pressed before the first answer arrived went to
+  Thunderbird and sent the message (or queued it for later) with the bare
+  `@query` in it, and a late answer to an older lookup could pick the wrong
+  contact. Only the answer to the latest lookup counts now, closing the list
+  drops pending ones, and those keys wait for the first answer and pick its
+  first contact.
 
 ## [v1.1.0] – 2026-12-02
 
